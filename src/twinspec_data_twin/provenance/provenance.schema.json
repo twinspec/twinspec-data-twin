@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twinspec.io/schemas/provenance.schema.json",
+  "title": "Provenance",
+  "type": "object",
+  "required": ["simId", "ts", "model", "datasetId", "hash"],
+  "properties": {
+    "simId": { "type": "string" },
+    "ts": { "type": "string" },
+    "model": { "type": "string" },
+    "datasetId": { "type": "string" },
+    "hash": { "type": "string" },
+    "extra": { "type": "object" }
+  }
+}

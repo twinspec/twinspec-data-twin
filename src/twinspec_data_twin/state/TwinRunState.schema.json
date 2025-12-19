@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://twinspec.io/schemas/TwinRunState.schema.json",
+  "title": "TwinRunState",
+  "type": "object",
+  "required": ["pattern2d", "metrics", "warnings", "provenance", "logs"],
+  "properties": {
+    "pattern2d": {
+      "type": "object",
+      "required": ["width", "height", "pixels"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "pixels": {
+          "type": "array",
+          "items": { "type": "number" }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "linecuts": {
+      "type": "object",
+      "properties": {
+        "q": { "type": "array", "items": { "type": "number" } },
+        "inPlane": { "type": "array", "items": { "type": "number" } },
+        "outOfPlane": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "level", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "level": { "type": "string", "enum": ["info", "warn", "danger"] },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "provenance": { "$ref": "provenance.schema.json" },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "level", "message"],
+        "properties": {
+          "ts": { "type": "string" },
+          "level": { "type": "string", "enum": ["info", "warn", "error"] },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "error": { "type": "string" }
+  }
+}
